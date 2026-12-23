@@ -12,6 +12,11 @@ compile_commands.json
 # Unity test framework (downloaded automatically by make)
 **/third_party/Unity/
 
+# Kernel source tree and host tools (downloaded automatically by make)
+**/third_party/kbuild-tools/
+**/third_party/linux-wsl2-*/
+*.ko
+
 # Editor and OS junk
 *~
 *.swp

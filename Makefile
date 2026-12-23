@@ -1,11 +1,11 @@
 ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
-MODULES := module2 module3
+MODULES := module2 module3 module5
 
 .PHONY: all clean test format format-check install-hooks run $(MODULES)
 .PHONY: run-calculator run-phonebook run-phonebook-static \
         run-permissions run-packet_router run-priority_queue
 .PHONY: run-01 run-02 run-03 run-04 run-05 run-06 run-07 run-07-server \
-        run-08 run-cross-01 run-cross-02
+        run-08 run-cross-01 run-cross-02 load-01 unload-01
 
 all: $(MODULES)
 
@@ -29,6 +29,7 @@ run:
 	@echo "  module2: make run-calculator | run-phonebook | run-phonebook-static"
 	@echo "           make run-permissions | run-packet_router | run-priority_queue"
 	@echo "  module3: make run-01"
+	@echo "  module5: make load-01 | unload-01 (модули ядра)"
 	@echo "Параметры: ARGS=\"...\""
 
 run-calculator run-phonebook run-permissions run-packet_router \
@@ -38,3 +39,5 @@ run-priority_queue run-phonebook-static: module2
 run-01 run-02 run-03 run-04 run-05 run-06 run-07 run-07-server run-08 \
 run-cross-01 run-cross-02: module3
 	$(MAKE) -C module3 $@ ARGS="$(ARGS)"
+load-01 unload-01: module5
+	$(MAKE) -C module5 $@ ARGS="$(ARGS)"

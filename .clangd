@@ -1,2 +1,17 @@
 CompileFlags:
   Add: [-std=c23, --language=c]
+---
+If:
+  PathMatch: module5/.*\.(c|h)$
+
+CompileFlags:
+  Remove:
+    - -std=c23
+    - -mpreferred-stack-boundary=*
+    - -mindirect-branch=*
+    - -mindirect-branch-register
+    - -fno-allow-store-data-races
+    - -fzero-init-padding-bits=*
+    - -fmin-function-alignment=*
+    - -fconserve-stack
+    - -mrecord-mcount
