@@ -3,6 +3,7 @@ CompileFlags:
 ---
 If:
   PathMatch: module5/.*\.(c|h)$
+  PathExclude: module5/.*/client/.*
 
 CompileFlags:
   Remove:
