@@ -3,7 +3,8 @@
 # Необязательно: KMOD_SOURCES, BUILD_DIR, KMOD_CFLAGS.
 
 BUILD_DIR ?= build
-KMOD_SOURCES ?= $(if $(M),$(patsubst $(M)/%,%,$(wildcard $(M)/src/*.c)),$(wildcard src/*.c))
+KMOD_PREFIX := $(if $(M),$(M)/,./)
+KMOD_SOURCES ?= $(patsubst $(KMOD_PREFIX)%,%,$(wildcard $(KMOD_PREFIX)src/*.c))
 KMOD_OBJECTS = $(patsubst src/%.c,src/%.o,$(KMOD_SOURCES))
 
 ifneq ($(KERNELRELEASE),)
