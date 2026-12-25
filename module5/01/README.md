@@ -13,7 +13,7 @@
 ## Сборка
 
 Из корня репозитория (`eltex-practices`) выполняется `make module5`, из
-каталога `module5/01` достаточно `make`. Готовый файл -
+каталога `module5/01` достаточно `make`. Готовый файл лежит в
 `module5/01/build/hello.ko`.
 
 ## Загрузка и проверка
@@ -48,8 +48,9 @@ make -C module5/01 clean
 
 ## Скриншоты работы
 
-На первом скриншоте видны модуль в `lsmod` и строка `hello: module loaded`
-в `dmesg`, на втором - строка `hello: module unloaded` после выгрузки:
+На первом скриншоте модуль в `lsmod`, строка `hello: module loaded` в `dmesg` и
+метаданные из `modinfo` (`author`, `description`, `license`). На втором -
+строка `hello: module unloaded` после выгрузки:
 
 ![Загрузка модуля hello](screenshots/load.png)
 

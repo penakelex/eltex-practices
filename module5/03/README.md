@@ -26,7 +26,7 @@
 ## Отличия от примеров
 
 В исходном примере `kbleds.c` мигание делалось внутри обработчика таймера, а
-консольное устройство брались напрямую через `vc_cons[fg_console].d->port.tty`.
+консольное устройство бралось напрямую через `vc_cons[fg_console].d->port.tty`.
 Обе конструкции заменены.
 
 Во-первых, `vt_ioctl` для `KDSETLED` проверяет право через
@@ -121,10 +121,7 @@ make -C module5/03 clean
 
 ![Управление маской светодиодов через sysfs](screenshots/masks.png)
 
-Модуль в `lsmod` и строки его загрузки в `dmesg`:
-
-![Модуль в lsmod и записи загрузки в dmesg](screenshots/dmesg.png)
-
-Выгрузка (`make unload-03`) и строка `kbleds: unloaded` в `dmesg`:
+Модуль в `lsmod` и выгрузка (`make unload-03`). В `dmesg` видны строки о
+загрузке и выгрузке `kbleds`:
 
 ![Выгрузка модуля kbleds](screenshots/unload.png)

@@ -95,7 +95,7 @@ make -C module5/04 clean
 
 ![Загрузка chardev и обмен данными](screenshots/load_and_rw.png)
 
-На втором - выгрузка, отсутствие `/dev/chardev` после `rmmod` и сообщение
-`chardev: unloaded` в `dmesg`:
+На втором - модуль в `lsmod` и выгрузка (`make unload-04`): после `rmmod` файл
+`/dev/chardev` больше не существует, а в `dmesg` появляется `chardev: unloaded`:
 
 ![Выгрузка chardev и удаление узла устройства](screenshots/unload.png)
