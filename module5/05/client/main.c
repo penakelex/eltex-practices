@@ -34,7 +34,7 @@ int main(const int argc, const char **argv) {
 
   char reply[NL_EXCHANGE_MAX_PAYLOAD];
   const ssize_t reply_length =
-      client_receive_reply(socket_fd, reply, sizeof(reply) - 1);
+      client_receive_reply(socket_fd, reply, sizeof(reply));
 
   if (reply_length < 0) {
     perror("recvfrom");

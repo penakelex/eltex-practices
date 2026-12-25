@@ -28,8 +28,8 @@ static ssize_t proc_comm_read(struct file *file, char __user *user_buffer,
   return bytes_read;
 }
 
-static int proc_comm_write_locked(const char __user *user_buffer,
-                                  const size_t count, loff_t *offset) {
+static ssize_t proc_comm_write_locked(const char __user *user_buffer,
+                                      const size_t count, loff_t *offset) {
   if (*offset < 0 || *offset >= PROC_MAX_TEXT) {
     return -ENOSPC;
   }
@@ -38,12 +38,12 @@ static int proc_comm_write_locked(const char __user *user_buffer,
       message_buffer, PROC_MAX_TEXT, offset, user_buffer, count);
 
   if (bytes_written < 0) {
-    return (int)bytes_written;
+    return bytes_written;
   }
 
   message_buffer[*offset] = '\0';
   message_length = (size_t)(*offset);
-  return 0;
+  return bytes_written;
 }
 
 static ssize_t proc_comm_write(struct file *file,
@@ -54,10 +54,11 @@ static ssize_t proc_comm_write(struct file *file,
   }
 
   mutex_lock(&message_lock);
-  const int status = proc_comm_write_locked(user_buffer, count, offset);
+  const ssize_t bytes_written =
+      proc_comm_write_locked(user_buffer, count, offset);
 
   mutex_unlock(&message_lock);
-  return status < 0 ? (ssize_t)status : (ssize_t)count;
+  return bytes_written;
 }
 
 static const struct proc_ops proc_comm_operations = {

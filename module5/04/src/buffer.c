@@ -29,9 +29,9 @@ ssize_t chardev_buffer_read(struct ChardevBuffer *buffer,
   return bytes_read;
 }
 
-static int write_buffer_locked(struct ChardevBuffer *buffer,
-                               const char __user *user_buffer,
-                               const size_t count, loff_t *offset) {
+static ssize_t write_buffer_locked(struct ChardevBuffer *buffer,
+                                   const char __user *user_buffer,
+                                   const size_t count, loff_t *offset) {
   if (*offset < 0 || *offset >= DEVICE_MAX_TEXT) {
     return -ENOSPC;
   }
@@ -40,12 +40,12 @@ static int write_buffer_locked(struct ChardevBuffer *buffer,
       buffer->data, DEVICE_MAX_TEXT, offset, user_buffer, count);
 
   if (bytes_written < 0) {
-    return (int)bytes_written;
+    return bytes_written;
   }
 
   buffer->data[*offset] = '\0';
   buffer->length = (size_t)(*offset);
-  return 0;
+  return bytes_written;
 }
 
 ssize_t chardev_buffer_write(struct ChardevBuffer *buffer,
@@ -60,8 +60,9 @@ ssize_t chardev_buffer_write(struct ChardevBuffer *buffer,
   }
 
   mutex_lock(&buffer->lock);
-  const int status = write_buffer_locked(buffer, user_buffer, count, offset);
+  const ssize_t bytes_written =
+      write_buffer_locked(buffer, user_buffer, count, offset);
 
   mutex_unlock(&buffer->lock);
-  return status < 0 ? (ssize_t)status : (ssize_t)count;
+  return bytes_written;
 }
